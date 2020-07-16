@@ -24,7 +24,7 @@
 
 + Git flow: https://nvie.com/posts/a-successful-git-branching-model/
 
-  + Git flow is a popular Git workflow and the model we are using for the IOTTA Trace Repository.
+  + Git flow is a popular Git workflow and the model we are using for this project.
 
 + The Git Parable: https://tom.preston-werner.com/2009/05/19/the-git-parable.html
   + This short narrative illustrates some of Git's design choices.
