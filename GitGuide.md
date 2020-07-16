@@ -1,3 +1,21 @@
+# Quick Links
+
++ [Git Best Practices](#Git-Best-Practices)
++ [Git Configurations](#Git-Configurations)
++ [Working Tree Information](#Working-Tree-Information)
+  + [Git Log](#Git-Log)
+  + [Git Diff](#Git-Diff)
++ [Branching](#Branching)
+  + [Deleing Branches](#Deleting-Branches)
++ [Git Add and Remove Files](#Git-Add-and-Remove-Files)
++ [Committing Changes](#Commiting-Changes)
+  + [Squashing Commits](#Squashing-Commits)
++ [Merging Branches](#Merging-Branches)
+  + [Git Merge](#Git-Merge)
+  + [Git Rebase](#Git-Rebase)
+  + [Merge Conflicts](#Merging-Conflicts)
++ [Undoing Mistakes](#Undoing-Mistakes)
+
 # Git Best Practices
 
 + A concise summary of best practices: https://sethrobertson.github.io/GitBestPractices/
