@@ -1,48 +1,17 @@
-# Getting Started with Git
+# Git Best Practices
 
-## Learning Git Commands
++ A concise summary of best practices: https://sethrobertson.github.io/GitBestPractices/
 
-- If you are new to Git or even just looking for a quick refresher, here is a good game that is designed to get you familiar with the basics: https://learngitbranching.js.org/
+  + This is possibly the most important resource on this list + anybody can do simple Git commands, but a true developer follows all of these practices.
 
-- Git for computer scientists: https://eagain.net/articles/git-for-computer-scientists/
++ Git flow: https://nvie.com/posts/a-successful-git-branching-model/
 
-  - An illustration of how things are stored in a git repository, how git history works, and some key vocabulary.
-  - Note: A DAG is a directed acyclic graph. This means that nodes are connected via directional edges and you cannot get to the same node twice by following the directed edges.
+  + Git flow is a popular Git workflow and the model we are using for the IOTTA Trace Repository.
 
-- Git concepts simplified: https://gitolite.com/gcs.html#(1)
-  - This resource is similar to "Git for computer scientists" but broken up into many slides and with lots of examples.
-  - It is a more detailed guide to merging, cherrypicking, and rebasing with graphics.
++ The Git Parable: https://tom.preston-werner.com/2009/05/19/the-git-parable.html
+  + This short narrative illustrates some of Git's design choices.
 
-## Git Best Practices
-
-- A concise summary of best practices: https://sethrobertson.github.io/GitBestPractices/
-
-  - This is possibly the most important resource on this list - anybody can do simple Git commands, but a true developer follows all of these practices.
-
-- Git flow: https://nvie.com/posts/a-successful-git-branching-model/
-
-  - Git flow is a popular Git workflow and the model we are using for the IOTTA Trace Repository.
-
-- The Git Parable: https://tom.preston-werner.com/2009/05/19/the-git-parable.html
-  - This short narrative illustrates some of Git's design choices.
-
-## Git Tools and Documentation
-
-- How to fix commit mistakes: https://sethrobertson.github.io/GitFixUm/fixup.html
-
-  - This is a Git choose your own adventure for common scenarios where you want to take back a commit.
-
-- Pro Git Documentation: https://git-scm.com/doc
-  - This is a webpage version of git documentation.
-  - You can also find documentation using `git help <command>` or `man git-<command>`.
-
-# Git Setup
-
-The actual Git repository is currently on Knuth, in the folder `/research/geoff/tracelib/tracesite.git`. When you deploy, Prime looks directly into the git repository at the master branch. Then Prime moves that code to a directory named by its date of retrieval in `/srv/www/iotta/releases` on Prime's VM.
-
-You will have your own clone of the repository, located on Dev at `/srv/www/iotta/`//`user`//`/tracesite`, where //`user`// should be replaced with your own directory. You will want to cd into your `tracesite` to begin working.
-
-## Git Configurations
+# Git Configurations
 
 When your repository is first cloned, Git has no idea who you are, which is necessary for logging and blaming to work correctly. You should also configure whitespace and set up your commit template. To do all of these things, type:
 
@@ -55,8 +24,8 @@ git config commit.template .gitmessage
 
 A couple of things to note:
 
-- In the username configuration, your full name should be in quotation marks since there is a space in it.
-- In the whitespace configuration, do not add a space after the commas
++ In the username configuration, your full name should be in quotation marks since there is a space in it.
++ In the whitespace configuration, do not add a space after the commas
 
 You can check whether the settings have updated with the correct values using
 
@@ -64,58 +33,13 @@ You can check whether the settings have updated with the correct values using
 git config -l
 ```
 
-## Setting up Logs
-
-The site has been configured to output all requests to a log. Upon cloning the repository, you cannot yet access those logs. Assuming that you are already in `tracesite`, type:
-
-```
-script/postclone
-```
-
-This will run a script that creates a `log` directory and configures the logs with the correct permissions. Once it has finished running, there should be a file named `development.log` in the folder. Be warned that it is an extremely long file, so to view it you should always ```less development.log``` and type ```Shift-G``` to get to the bottom of the log.
-
-##Setting up Editor
-
-Git will pull up an editor for certain tasks, so before you start working on anything, make sure that your editor has been set to your preferred editor. The default is VIM. You can check which editor you are using by typing
-
-```
-echo $EDITOR
-```
-
-A temporary fix is to type in the shell
-
-```
-export EDITOR=<editor>
-```
-
-where you replace `<editor>` with your preferred editor. For emacs, you first try `emacs`, and if it complains try `"emacs -nw"`.
-
-Setting the editor in your shell only lasts as long as your shell window is open.
-
-To make an editor your default, you need to update your login file, which lives on your home directory with the name `.zshrc` (assuming that the CS department has configured your account to use zsh rather than bash). Open your `.zshrc` file using your favourite editor and type
-
-```
-
-# Set default editor
-
-export EDITOR=<editor>
-```
-
-Save and close the file, and in your `tracesite` directory, read the `.zshrc` file by typing in the shell
-
-```
-. ~/.zshrc
-```
-
-This will update the editor. The change should be reflected when you ```echo $EDITOR``` again.
-
 # Working Tree Information
 
 ##Git Log
 
 It is often useful to see an overview of the changes that have been made between versions. The tool for this job is ```git log```, which tells you the order of commits.
 
-- To view a branch's history, type:
++ To view a branch's history, type:
 
   ```
   git log
@@ -123,7 +47,7 @@ It is often useful to see an overview of the changes that have been made between
 
   This will give you the revisions made in your current branch. Each commit is composed of a unique commit hash, an author, a timestamp, and a commit message.
 
-- To view all branches' histories, type:
++ To view all branches' histories, type:
 
   ```
   git log --all
@@ -131,7 +55,7 @@ It is often useful to see an overview of the changes that have been made between
 
   This will give you revisions made across all the branches.
 
-- To view a visual representation of all branches' summarised histories in chronological order, type:
++ To view a visual representation of all branches' summarised histories in chronological order, type:
 
   ```
   git log --decorate --graph --all --oneline
@@ -141,15 +65,15 @@ It is often useful to see an overview of the changes that have been made between
 
 ##Git Diff
 
-Sometimes you want to see which lines have been changed within the files. The logs do not give you this low-level information, but ```git diff``` does! Note that this command relies on knowing the commit hashes - even the short hashes are difficult to remember! It may be useful to have another window open so that you can easily reference the logs.
+Sometimes you want to see which lines have been changed within the files. The logs do not give you this low-level information, but ```git diff``` does! Note that this command relies on knowing the commit hashes + even the short hashes are difficult to remember! It may be useful to have another window open so that you can easily reference the logs.
 
-- To see differences between the `HEAD` (i.e. your current working tree) and a previous commit, type:
++ To see differences between the `HEAD` (i.e. your current working tree) and a previous commit, type:
 
   ```
   git diff <commit>
   ```
 
-- To see differences between two commits, type:
++ To see differences between two commits, type:
 
   ```
   git diff <commit1> <commit2>
@@ -157,9 +81,9 @@ Sometimes you want to see which lines have been changed within the files. The lo
 
 # Branching
 
-Git is extremely friendly to branching! There are a number of different repository workflows, but one of the most common is the Git Flow, which is what we are using. In essence, there are always two branches with an infinite lifetime: master and development. The master branch contains production code: everything in master should be working and deployable. The development branch contains ready changes for the next release.
+Git is extremely friendly to branching! There are several different repository workflows, but one of the most common is the Git Flow, which is what we are using. In essence, there are always two branches with an infinite lifetime: master and development. The master branch contains production code: everything in master should be working and deployable. The development branch contains ready changes for the next release.
 
-When you begin to tackle a ticket, you want to create a new branch off of development with a descriptive name. Your branch names should be short but let others know what the purpose of the branch is. Stick to the imperative mood - the branch name should finish the sentence "This branch will..." and not sound weird.
+When you begin to tackle a ticket, you want to create a new branch off of development with a descriptive name. Your branch names should be short but let others know what the purpose of the branch is. Stick to the imperative mood + the branch name should finish the sentence "This branch will..." and not sound weird.
 
 For instance, if you are going to update the license text, your new branch can be called `update-license-text`. Or if you are removing the notification table on the database, your new branch can be called `remove-notification-table`.
 
@@ -172,11 +96,11 @@ git checkout <base-branch>
 git checkout -b <new-branch-name>
 ```
 
-Then if you type ```git branch```, you should see a list of all the branches on your local machine and an asterisk next to the active branch.
+Then if you type `git branch`, you should see a list of all the branches on your local machine and an asterisk next to the active branch.
 
-Every single new feature you are working on should have its own branch.
+Every single new feature you are working on should have a separate branch.
 
-##Deleting Branches
+## Deleting Branches
 
 The goal of every branch (other than `development` and `master`) is to be merged in at some point. Otherwise having many branches means that there are many different versions of the code base but we want all of the working features to live in one place without there being excessive redundancy.
 
@@ -188,37 +112,37 @@ In the case of a merged branch, you should keep the branch until the development
 git branch -d <branch>
 ```
 
-and the branch alias will no longer appear when you type ```git branch``` or in the logs. The commits made on the branch should still be in the logs, just without the name alias.
+and the branch alias will no longer appear when you type `git branch` or in the logs. The commits made on the branch should still be in the logs, just without the name alias.
 
 # Git Add and Remove Files
 
 Git does not instantaneously update the repository with the files you are adding or removing. With each addition or removal, you should alert Git of the change.
 
-- To add or modify files, type:
++ To add or modify files, type:
 
 ```
 git add <filepath>
 ```
 
-- To remove files, type:
++ To remove files, type:
 
 ```
 git rm <filepath>
 ```
 
-- To remove a file from the repository but keep it in the filesystem, type:
++ To remove a file from the repository but keep it in the filesystem, type:
 
 ```
 git rm --cached <filepath>
 ```
 
-In all of these cases, you are required to commit the change for it to take effect on the Git repository. Note that `<filepath>` can be multiple space-separated filepaths.
+In all of these cases, you are required to commit the change for it to take effect on the Git repository. Note that `<filepath>` can be multiple space-separated file paths.
 
 # Committing Changes
 
 Before committing, run `git status`. This will show you which files have been modified.
 
-- To stage changes, type:
++ To stage changes, type:
 
   ```
   git add <filepath>
@@ -226,7 +150,7 @@ Before committing, run `git status`. This will show you which files have been mo
 
 This will not add ignored files. You can add as many or as few files as you would like. Paths to different files should be space-separated as usual.
 
-- In order to commit a change to git, use the command:
++ To commit a change to git, use the command:
 
   ```
   git commit
@@ -237,7 +161,7 @@ This will not add ignored files. You can add as many or as few files as you woul
   ```
   Summary line (imperative mood, < 50 characters)
 
-  Detailed description of change (< 72 characters)
+  A detailed description of the change (< 72 characters)
 
   # Remember to update the ticket with the commit ID
 
@@ -245,7 +169,7 @@ This will not add ignored files. You can add as many or as few files as you woul
 
   You should replace each line of this commit message with something descriptive for every substantial commit. Intermediate commits, such as works in progress that you want to save before switching to another branch, can have a less detailed message but it should still indicate what the changes were so that you can squash them properly later.
 
-- If you are making a small change that only needs a summary line, you can type:
++ If you are making a small change that only needs a summary line, you can type:
 
   ```
   git commit -m <message>
@@ -253,7 +177,7 @@ This will not add ignored files. You can add as many or as few files as you woul
 
   Your message should be enclosed in quotation marks and should be fewer than 50 characters wide. But this method prevents the editor from appearing, which is nice if you are doing an interim commit, for example.
 
-##Squashing Commits
+## Squashing Commits
 
 Generally, you want to clean up your commit history before merging into another branch. Doing everything inside your local branch is always ideal because after things have been merged and pushed it becomes part of public history, which you never want to change unless you know exactly what you are doing.
 
@@ -274,7 +198,7 @@ This will give a list of all of the commits in an editor. It would look somethin
 ```
 pick 60042c8 Add nav to application
 pick 83c9bbb Add list items to nav
-pick 14a64ff Add background color to nav and body
+pick 14a64ff Add background colour to nav and body
 pick c289adc Create div for user data
 pick 97178bd User data display WIP
 pick 76e5811 Add padding to nav list items
@@ -288,30 +212,30 @@ pick 44d2565 Create nav border
 
 There are a couple of things you should keep in mind:
 
-- The oldest commit is listed first and the newest commit is listed last.
-- Lines can be re-ordered and are executed from top to bottom.
-- Removing any line is equivalent to discarding a commit.
-- Clearing the file will cause the rebase to abort.
++ The oldest commit is listed first and the newest commit is listed last.
++ Lines can be re-ordered and are executed from top to bottom.
++ Removing any line is equivalent to discarding a commit.
++ Clearing the file will cause the rebase to abort.
 
 Here are all of the commands that you can use:
 
-- p, pick
-  - Use commit. The commit is left unchanged and will show up in the log the way it did before.
-- r, reword
-  - Use commit, but edit the commit message. The commit is left unchanged but will show up in the log with a different commit message.
-  - Once you close this editor window, Git will pop up with new editor windows for each of the commits you want to reword.
-- e, edit
-  - Use commit, but stop for amending.
-- s, squash
-  - Use commit, but meld into previous commit. The changes for this commit are combined with the previous commit.
-  - Once you close this editor window, Git will pop up with a new editor window for all of the combined commits allowing you to combine the commit messages as well.
-- f, fixup
-  - Like "squash", but discard this commit's log message.
-  - There will not be an editor window because this log message is thrown away. Useful for when you have already written a killer message and do not need to change it.
-- x, exec
-  - Run command (the rest of the line) using shell.
-- d, drop
-  - Remove commit.
++ p, pick
+  + Use commit. The commit is left unchanged and will show up in the log the way it did before.
++ r, reword
+  + Use commit but edit the commit message. The commit is left unchanged but will show up in the log with a different commit message.
+  + Once you close this editor window, Git will pop up with new editor windows for each of the commits you want to reword.
++ e, edit
+  + Use commit but stop for amending.
++ s, squash
+  + Use commit but meld into the previous commit. The changes for this commit are combined with the previous commit.
+  + Once you close this editor window, Git will pop up with a new editor window for all of the combined commits allowing you to combine the commit messages as well.
++ f, fixup
+  + Like "squash", but discard this commit's log message.
+  + There will not be an editor window because this log message is thrown away. Useful for when you have already written a killer message and do not need to change it.
++ x, exec
+  + Run command (the rest of the line) using Shell.
++ d, drop
+  + Remove commit.
 
 Of the commands, the most frequently used are pick, reword, and fixup/squash.
 
@@ -319,11 +243,11 @@ Only do this on commits that have not been pushed an external repository. If oth
 
 # Merging Branches
 
-Once the team has decided that a functionality works and is ready to deploy, we usually merge the local branch into development for review. There are two ways to do this.
+Once the team has decided that functionality works and is ready to deploy, we usually merge the local branch into development for review. There are two ways to do this.
 
 ##Git Merge
 
-The classic way of merging a local branch into an existing branch is using ```git merge```.
+The classic way of merging a local branch into an existing branch is using `git merge`.
 
 To merge another branch into the current branch, type:
 ```
@@ -382,7 +306,7 @@ would result in:
     D---E---F---G development
 ```
 
-The second command is short-hand of `git checkout new-feature` followed by `git rebase development`. When rebase exits `new-feature` will remain the checked-out branch.
+The second command is short-hand of `git checkout new-feature` followed by `git rebase development`. When `git rebase` exits, `new-feature` will remain the checked-out branch.
 
 Note that `development` is still behind. To fix this, type:
 
@@ -420,15 +344,14 @@ Here is some content in your file.
 
 <<<<<<< HEAD
 This is where your new content appears.
-##
+=======
 These are the lines that your changes conflict with.
-
-> > > > > > > new_branch_to_merge_later
+>>>>>>> new_branch_to_merge_later
 
 Here is more content in your file.
 ```
 
-Simply remove all the lines except the changes you would want to make. If you wanted to keep your own changes, for instance, the file would then look like:
+Simply remove all the lines except the changes you would want to make. If you wanted to keep your changes, for instance, the file would then look like:
 
 ```
 Here is some content in your file.
@@ -442,25 +365,25 @@ Do this for each file that has a conflict. Then add each of the files.
 
 Once you are done,
 
-- If you were performing a merge, type
++ If you were performing a merge, type
 
 ```
 git merge <branch>
 ```
 
-- If you were performing a rebase, type:
++ If you were performing a rebase, type:
 
 ```
 git rebase --continue
 ```
 
-- If you want to stop the merge, type:
++ If you want to stop the merge, type:
 
 ```
 git merge --abort
 ```
 
-- If you want to stop the rebase, type:
++ If you want to stop the rebase, type:
 
 ```
 git rebase --abort
@@ -468,13 +391,13 @@ git rebase --abort
 
 # Undoing Mistakes
 
-- You have staged a file change but have not committed it yet. Type:
++ You have staged a file change but have not committed it yet. Type:
 
 ```
 git restore <filepath>
 ```
 
-- You have committed a file change but have not pushed it yet. Type:
++ You have committed a file change but have not pushed it yet. Type:
 
 ```
 git rebase -i HEAD~{num-commits}
@@ -490,5 +413,5 @@ git commit --amend
 git rebase --continue
 ```
 
-- You have committed a file change and it has already been pushed.
++ You have committed a file change and it has already been pushed.
   At this point, you would be rewriting public history, which is a Bad Practice. Fixes should come in the form of another commit.
