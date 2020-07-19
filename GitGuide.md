@@ -53,7 +53,7 @@ git config -l
 
 # Working Tree Information
 
-##Git Log
+## Git Log
 
 It is often useful to see an overview of the changes that have been made between versions. The tool for this job is ```git log```, which tells you the order of commits.
 
@@ -81,7 +81,7 @@ It is often useful to see an overview of the changes that have been made between
 
   This will give you an entire tree, showing individual commits and relationships between the branches. If you would like a chronological display, you can add `--date-order` to the end of the previous command.
 
-##Git Diff
+## Git Diff
 
 Sometimes you want to see which lines have been changed within the files. The logs do not give you this low-level information, but ```git diff``` does! Note that this command relies on knowing the commit hashes + even the short hashes are difficult to remember! It may be useful to have another window open so that you can easily reference the logs.
 
@@ -263,7 +263,7 @@ Only do this on commits that have not been pushed an external repository. If oth
 
 Once the team has decided that functionality works and is ready to deploy, we usually merge the local branch into development for review. There are two ways to do this.
 
-##Git Merge
+## Git Merge
 
 The classic way of merging a local branch into an existing branch is using `git merge`.
 
@@ -288,7 +288,7 @@ Then `git merge new-feature` will replay the changes made on the topic branch si
     D---E---F---G---H development
 ```
 
-##Git Rebase
+## Git Rebase
 
 For a cleaner commit history, many developers opt to use `git rebase`, which saves each change that has been made on a branch and replays it on another branch. Type:
 
