@@ -305,18 +305,18 @@ For example, assume the following history exists and the current branch is `new-
     D---E---F---G development
 ```
 
-Then both
+Then either
 ```
 git rebase development
 ```
 
-and
+or
 
 ```
 git rebase development new-feature
 ```
 
-would result in:
+would both result in:
 
 ```
                   A'--B'--C' new-feature
