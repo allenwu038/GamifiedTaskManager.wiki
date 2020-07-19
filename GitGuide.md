@@ -6,7 +6,7 @@
   + [Git Log](#Git-Log)
   + [Git Diff](#Git-Diff)
 + [Branching](#Branching)
-  + [Deleing Branches](#Deleting-Branches)
+  + [Deleting Branches](#Deleting-Branches)
 + [Git Add and Remove Files](#Git-Add-and-Remove-Files)
 + [Committing Changes](#Commiting-Changes)
   + [Squashing Commits](#Squashing-Commits)
